@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 export default function BookCard({
+  id,
   title,
   author,
   rating = 0,
@@ -18,10 +20,12 @@ export default function BookCard({
 
   return (
     <div className="book-card">
-      <h3>
-        {title}
-        {isBest && <span className="best">BEST</span>}
-      </h3>
+      <Link href={`/books/${id}`} className="book-link">
+        <h3>
+          {title}
+          {isBest && <span className="best">BEST</span>}
+        </h3>
+      </Link>
       <p className="author">{author}</p>
       <p className="stars">{stars}</p>
       <div className="card-actions">
@@ -32,6 +36,9 @@ export default function BookCard({
         >
           {read ? '✅ 다 읽음' : '📖 읽는 중'}
         </button>
+        <Link href={`/books/${id}`} className="detail-link">
+          상세보기 →
+        </Link>
       </div>
     </div>
   );
